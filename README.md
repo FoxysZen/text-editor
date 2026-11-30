@@ -1,6 +1,6 @@
 # text-editor
 
-Basic text editor written in c.
+Basic text editor written in C.
 
 ## Platform Support
 
@@ -21,7 +21,7 @@ make
 ```
 2. Run the executable:
 ```bash
-./text-editor [file-name]
+./text-editor <file-name>
 ```
 
 ## Controls
