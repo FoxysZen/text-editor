@@ -20,7 +20,8 @@ Buffer *buffer_create(void);
 void buffer_free(Buffer *buf);
 
 /**
- * @brief Loads a text file in the buffer.
+ * @brief Loads a text file in the buffer. If the file does not exist, the 
+ *        buffer will be initialized to one empty line.
  * 
  * @param buf  Pointer to the buffer to load in.
  * @param path Path to the file to load.

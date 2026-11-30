@@ -1,4 +1,5 @@
 #include "buffer.h"
+#include <errno.h>
 #include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -57,6 +58,37 @@ static void cleanup(Buffer *buf, FILE *file, char *line)
     fclose(file);
 }
 
+static int create_one_empty_line(Buffer *buf)
+{
+    if (buf->num_rows == 0)
+    {
+        size_t new_cap = buf->cap_rows;
+        if (new_cap == 0) new_cap = 16;
+        Row *new_rows = realloc(buf->row, new_cap * sizeof(*new_rows));
+        if (!new_rows)
+        {
+            return -1;
+        }
+
+        buf->row = new_rows;
+        buf->cap_rows = new_cap;
+    }
+
+    size_t row_cap = 16;
+    char *row = malloc(row_cap);
+    if (!row)
+    {
+        return -1;
+    }
+    row[0] = '\0';
+    buf->row[0].line = row;
+    buf->row[0].length = 0;
+    buf->row[0].cap = row_cap;
+    buf->num_rows = 1;
+
+    return 0;
+}
+
 int buffer_load(Buffer *buf, const char *path)
 {
     if (!buf || !path) return -1;
@@ -64,7 +96,18 @@ int buffer_load(Buffer *buf, const char *path)
     clean_buffer(buf);
 
     FILE *file = fopen(path, "r");
-    if (!file) return -1;
+    if (!file)
+    {
+        if (errno == ENOENT)
+        {
+            return create_one_empty_line(buf);
+        }
+        else
+        {
+            return -1;
+        }
+    }
+        
 
     char *line = NULL;
     int length = 0;
