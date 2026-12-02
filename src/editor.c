@@ -81,13 +81,7 @@ int editor_update_size(Editor *e)
 
     return 0;
 }
-/**
- * @brief Interprets the key and does its action if possible.
- * 
- * @param e   Pointer to the editor.
- * @param key Key to interpretate.
- * @return int 0 on success, otherwise -1.
- */
+
 int editor_process_key(Editor *e, int key)
 {
     if (!e || !e->buf) return -1;
