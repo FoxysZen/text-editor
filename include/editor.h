@@ -2,7 +2,7 @@
 #define EDITOR_H
 
 #include "buffer.h"
-#include <cstddef>
+#include <stddef.h>
 
 typedef struct Editor Editor;
 
@@ -91,6 +91,6 @@ int editor_get_scroll(const Editor *e, size_t *out_row, size_t *out_col);
  * @param out_cols Return pointer with the number of columns of the screen.
  * @return int 0 on success, otherwise -1.
  */
-int editor_get_screen_size(const Editor *e, int *out_rows, int *out_cols);
+int editor_get_screen_size(const Editor *e, size_t *out_rows, size_t *out_cols);
 
 #endif /* EDITOR_H */
